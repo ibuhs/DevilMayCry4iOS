@@ -1,0 +1,13 @@
+{
+  "title": "Devil May Cry 4",
+  "title_id": "434307DF",
+  "version": "0.0.0.3",
+  "discs": {
+    "1": {
+      "media_id": "6729D527",
+      "executables": {
+        "default.xex": "73472b0348d4abf23a27c80ee6c5ec7f3894783c6b816d38f670af4fe74b0a38"
+      }
+    }
+  }
+}
