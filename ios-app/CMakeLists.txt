@@ -9,7 +9,7 @@ set(REXGLUE_IOS_LIB_DIR "${REXGLUE_IOS_SOURCE}/out/ios-arm64"
 set(DMC4_BUNDLE_IDENTIFIER "org.dmc4recomp.ios"
     CACHE STRING "Bundle identifier for the local Devil May Cry 4 build")
 
-set(DMC4_APP_ICON_ASSETS "${CMAKE_CURRENT_SOURCE_DIR}/../local/AppIcon.xdmc4ets"
+set(DMC4_APP_ICON_ASSETS "${CMAKE_CURRENT_SOURCE_DIR}/../local/AppIcon.xcassets"
     CACHE PATH "Optional local asset catalog containing AppIcon")
 if (IS_DIRECTORY "${DMC4_APP_ICON_ASSETS}/AppIcon.appiconset")
   set(dmc4_icon_info [=[
