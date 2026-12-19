@@ -14,6 +14,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 
 | Area | Observed behavior |
 | --- | --- |
+| iPhone Duo | First launch, 12 minutes: the shader build, then 10 minutes in the game with a save written. Returned from the background during the shader build |
 | macOS | Title, menus, New Game, the opening films and the fight in mission 1, saving in mission 2 and loading that save after a restart. All 20 missions, Bloody Palace and 82 of the 83 rooms on the disc opened with a test command, each played for about 25 seconds by a scripted gamepad, without a crash. The renderer paused and resumed |
 | Xenith on macOS | Started twice in one process with Assassin's Creed III in between. Each start returned to the library |
 | Disc | The executable's hash verified |
@@ -148,6 +149,10 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 ## Performance
 
+On the iPhone Duo, 101 windows of 300 frames in the first 10 minutes split into two steady rates: 60 windows measured 59.5 FPS or more and 22 measured 29.6–30.0 FPS, the rate the films also run at on the Mac. Nine more were between 58.3 and 59.4 FPS, and ten lay between the two rates. The longest frame was 181 ms, 21 of 30,300 frames took over 50 ms, the GPU was 25–71% busy and the thermal state stayed at 1. Metal used at most 1.6 GB, with 1.8 GB left of the app's limit.
+
+The first launch after installing built 11,664 pipelines in 71.2 seconds on the phone.
+
 On an Apple Silicon Mac, muted, the game presents at 60 frames per second. In a 17-minute session through nine missions, Bloody Palace and eleven single rooms (Nero and Dante, scripted play), 178 of 194 windows of 300 frames measured 59.5 FPS or more. The other 16 came while missions and rooms were opening, in loading and films, and went down to 29.5 FPS. The longest frame took 279 ms, 8 of 58,200 frames took longer than 50 ms, the GPU was 8–32% busy at heat 0 and the process used at most 3.1 GB.
 
 That session started without Metal's compiled files and built the 11,078 pipelines bundled then in 18.1 seconds before the title. A second start of the game in Xenith on the Mac took 0.9 seconds.
@@ -162,7 +167,7 @@ The Direct3D library in the game checks whether the GPU has caught up with `sub_
 
 ### Shader compilation
 
-The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The bundled store was recorded on the Mac across all missions and holds 318 shaders and 11,664 pipelines. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
+The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The bundled store was recorded on the Mac across all missions and in the first session on the phone, which added 298 pipelines. It holds 322 shaders and 11,962 pipelines. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
 
 ### Opening any mission or room
 
